@@ -20,10 +20,10 @@ export const quiz = (title: string, titleFr: string, passMark = 0.8): LessonStep
 /** syllables: 'MO-dal' (stressed syllable uppercase), pron: English respelling */
 export const vocab = (
   id: string, german: string, english: string, french: string, gender: Gender,
-  syllables: string, pron: string, ex: Ex,
+  syllables: string, pron: string, ex: Ex, hint?: string,
 ): LessonStep => ({
   kind: 'vocab',
-  item: { id, german, english, french, gender, syllables: syllables.split('-'), pronunciation: pron, example: example(ex) },
+  item: { id, german, english, french, gender, syllables: syllables.split('-'), pronunciation: pron, example: example(ex), ...(hint ? { hint } : {}) },
 });
 
 /** A group of 2+ words taught together; pass vocab(...) steps, the items are unwrapped. */

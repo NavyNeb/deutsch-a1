@@ -1,5 +1,6 @@
 'use client';
 import type { Lesson } from '@/content/types';
+import { stepVocab } from '@/content/step-vocab';
 import { ttsSrc } from '@/lib/audio';
 import { useLocale } from '@/lib/locale-store';
 import { pick } from '@/lib/i18n';
@@ -9,15 +10,17 @@ import { Card } from '@/components/ui/Card';
 import { MiniMarkdown } from '@/components/ui/miniMarkdown';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { WordHint } from '@/components/ui/WordHint';
 
 // Read-only, scrolling review of a lesson's content — no step gating, no progress tracking.
 export function ChapterView({ lesson }: { lesson: Lesson }) {
   const { locale } = useLocale();
-  const vocabSteps = lesson.steps.filter((s) => s.kind === 'vocab');
+  // Words are taught one at a time or in groups; situation and pronunciation steps only repeat them.
+  const words = lesson.steps.flatMap((s) => (s.kind === 'vocab' || s.kind === 'wordgroup' ? stepVocab(s) : []));
   const grammarSteps = lesson.steps.filter((s) => s.kind === 'grammar');
 
   const examples = [
-    ...vocabSteps.map((s) => s.item.example),
+    ...words.map((w) => w.example),
     ...grammarSteps.flatMap((s) => s.note.examples),
   ];
 
@@ -42,17 +45,16 @@ export function ChapterView({ lesson }: { lesson: Lesson }) {
         </div>
       </header>
 
-      {vocabSteps.length > 0 && (
+      {words.length > 0 && (
         <section data-kumpel="chapter-vocab" className="mb-8">
           <h2 className="text-[26px] font-extrabold m-0 mb-4">Wortschatz</h2>
           <Card>
             <div className="grid gap-4">
-              {vocabSteps.map((step, i) => {
-                const item = step.item;
+              {words.map((item, i) => {
                 return (
                   <div
                     key={item.id}
-                    className={'flex items-center gap-3 ' + (i < vocabSteps.length - 1 ? 'border-b border-border pb-4' : '')}
+                    className={'flex items-center gap-3 ' + (i < words.length - 1 ? 'border-b border-border pb-4' : '')}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
@@ -61,6 +63,7 @@ export function ChapterView({ lesson }: { lesson: Lesson }) {
                       </div>
                       {item.pronunciation && <p className="text-muted m-0 mt-0.5 text-[13px]">{item.pronunciation}</p>}
                       <p className="text-muted m-0 mt-0.5">{pick(item.english, item.french, locale)}</p>
+                      <WordHint hint={item.hint} className="mt-1" />
                     </div>
                     <AudioButton src={ttsSrc(item.german)} label={`Anhören: ${item.german}`} />
                   </div>

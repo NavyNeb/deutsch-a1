@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { allVocab } from '@/content';
 import { addDaysKey, dateKey } from '@/lib/progress';
@@ -29,28 +29,46 @@ describe('wordHistory', () => {
 });
 
 describe('WordOfDayCard history', () => {
+  const openButton = () => screen.getByRole('button', { name: /words of the last 7 days/i });
+
   it('stays closed until asked for', () => {
     render(<WordOfDayCard />);
-    expect(screen.getByRole('button', { name: /words of the last 7 days/i })).toHaveAttribute('aria-expanded', 'false');
+    expect(openButton()).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.queryAllByTestId('word-history-row')).toHaveLength(0);
   });
 
-  it('shows the past week with meaning, example, sound and a dictionary link, then closes again', () => {
+  it('opens a dialog outside the card with the past week: meaning, example, sound and a dictionary link', () => {
     render(<WordOfDayCard />);
-    fireEvent.click(screen.getByRole('button', { name: /words of the last 7 days/i }));
-    const rows = screen.getAllByTestId('word-history-row');
-    expect(rows).toHaveLength(7);
+    fireEvent.click(openButton());
+    const dialog = screen.getByRole('dialog', { name: /words of the last 7 days/i });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByTestId('today-word-of-day')).not.toContainElement(dialog); // the card keeps its shape
+    expect(dialog).toHaveFocus();
 
-    const today = dateKey(Date.now());
-    const yesterday = wordOfDay(allVocab(), addDaysKey(today, -1))!;
-    const first = within(rows[0]);
+    const rows = within(dialog).getAllByTestId('word-history-row');
+    expect(rows).toHaveLength(7);
+    const yesterday = wordOfDay(allVocab(), addDaysKey(dateKey(Date.now()), -1))!;
     expect(rows[0]).toHaveTextContent('Thursday, Nov 26');
     expect(rows[0]).toHaveTextContent(yesterday.english);
     expect(rows[0]).toHaveTextContent(yesterday.example.de);
-    expect(first.getByRole('button', { name: /replay/i })).toBeInTheDocument();
-    expect(first.getByRole('link', { name: /dictionary/i }).getAttribute('href')).toMatch(/^\/dictionary\?q=/);
+    expect(within(rows[0]).getByRole('button', { name: /replay/i })).toBeInTheDocument();
+    expect(within(rows[0]).getByRole('link', { name: /dictionary/i }).getAttribute('href')).toMatch(/^\/dictionary\?q=/);
+  });
 
-    fireEvent.click(screen.getByRole('button', { name: /hide earlier words/i }));
-    expect(screen.queryAllByTestId('word-history-row')).toHaveLength(0);
+  it.each([
+    ['the close button', () => fireEvent.click(screen.getByRole('button', { name: /close word history/i }))],
+    ['the backdrop', () => fireEvent.click(screen.getByTestId('word-history-scrim'))],
+    ['the Escape key', () => fireEvent.keyDown(document, { key: 'Escape' })],
+  ])('closes with %s, gives focus back and lets the page scroll again', (_name, close) => {
+    render(<WordOfDayCard />);
+    const opener = openButton();
+    opener.focus();
+    fireEvent.click(opener);
+    expect(document.body.style.overflow).toBe('hidden');
+    act(() => { close(); });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(opener).toHaveFocus();
+    expect(document.body.style.overflow).toBe('');
   });
 });

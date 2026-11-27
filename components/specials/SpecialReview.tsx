@@ -13,6 +13,7 @@ import { MiniMarkdown } from '@/components/ui/miniMarkdown';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import type { VocabItem } from '@/content/types';
+import { WordHint } from '@/components/ui/WordHint';
 
 // Read-only, in-order walk through a special's teaching content (no exercises, no progress tracking).
 export function SpecialReview({ special }: { special: Special }) {
@@ -112,6 +113,7 @@ function VocabCard({ item, locale }: { item: VocabItem; locale: Parameters<typeo
             <GenderTag gender={item.gender} />
           </div>
           <p className="text-muted m-0 mt-0.5">{pick(item.english, item.french, locale)}</p>
+          <WordHint hint={item.hint} className="mt-1" />
           <p className="text-text-2 text-[14px] m-0 mt-1">{item.example.de} — <span className="text-muted">{pick(item.example.en, item.example.fr, locale)}</span></p>
         </div>
         <AudioButton src={ttsSrc(item.german)} label={`Anhören: ${item.german}`} />

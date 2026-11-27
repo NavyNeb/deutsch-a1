@@ -9,6 +9,7 @@ import { useLocale } from '@/lib/locale-store';
 import { t } from '@/lib/ui-strings';
 import { pick } from '@/lib/i18n';
 import { GenderTag } from '@/components/ui/GenderTag';
+import { WordHint } from '@/components/ui/WordHint';
 
 const meaning = (v: VocabItem, locale: 'en' | 'fr') => pick(v.english, v.french, locale);
 const headword = (v: VocabItem) => (v.gender ? v.german.replace(/^(der|die|das)\s+/i, '') : v.german);
@@ -53,6 +54,7 @@ function MissedCard({ m }: { m: MissedWord }) {
           <p className="m-0 mt-1 flex items-center gap-1.5 text-[15px] font-semibold text-[var(--ok-t)]">
             <Check size={15} strokeWidth={3} aria-hidden="true" /> {meaning(item, locale)}
           </p>
+          <WordHint hint={item.hint} className="mt-1.5" />
         </div>
         <Speak item={item} label={`${t('replayAudio', locale)}: ${item.german}`} />
       </div>
@@ -128,6 +130,7 @@ export function RoundReview({ summary }: { summary: RoundSummary }) {
                 <div className="flex-1 min-w-0">
                   <span className="font-display font-bold text-[16px] text-text">{v.german}</span>
                   <span className="text-muted text-[14px]"> — {meaning(v, locale)}</span>
+                  <WordHint hint={v.hint} className="ml-2" />
                 </div>
                 <Link href={dictSearchHref(headword(v))} aria-label={`${t('lookUpDictionary', locale)}: ${v.german}`}
                   className="grid place-items-center shrink-0 w-10 h-10 rounded-full bg-surface-2 text-text hover:brightness-105 active:scale-90 transition">

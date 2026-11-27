@@ -10,3 +10,12 @@ it('lists vocab in a chapter view', () => {
   expect(screen.getByText('Hallo')).toBeInTheDocument();
   expect(screen.getByText('Hello')).toBeInTheDocument();
 });
+
+
+it('lists the words a lesson teaches in groups', () => {
+  const item = (id: string, german: string, english: string) => ({ id, german, english, gender: null, syllables: [german], example: { de: `${german}.`, en: `${english}.` } });
+  const grouped = { ...lesson, steps: [{ kind: 'wordgroup', title: 'Things', items: [item('v2', 'der Schrank', 'cupboard'), item('v3', 'das Regal', 'shelf')] }] };
+  render(<ChapterView lesson={grouped} />);
+  expect(screen.getByText('der Schrank')).toBeInTheDocument();
+  expect(screen.getByText('das Regal')).toBeInTheDocument();
+});

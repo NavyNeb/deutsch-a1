@@ -10,6 +10,7 @@ import { t } from '@/lib/ui-strings';
 import { pick } from '@/lib/i18n';
 import { AudioButton } from '@/components/ui/AudioButton';
 import { SyllableStress } from '@/components/ui/SyllableStress';
+import { WordHint } from '@/components/ui/WordHint';
 
 type Group = Extract<LessonStep, { kind: 'wordgroup' }>;
 
@@ -31,6 +32,7 @@ function WordRow({ item }: { item: VocabItem }) {
             <span className="text-[15px]"><SyllableStress syllables={item.syllables} gender={item.gender} /></span>
           </div>
           {showTranslation && <div className="text-[17px] text-text-2 mt-1">{pick(item.english, item.french, locale)}</div>}
+          <WordHint hint={item.hint} className="mt-1.5" />
         </div>
         <AudioButton src={ttsSrc(item.german)} label={`${item.german} anhören`} size={40} />
         <button

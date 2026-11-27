@@ -39,12 +39,12 @@ export const lektion25: Lesson = {
     { kind: 'wordgroup', title: 'Regelmäßige Partizipien: ge…t', titleFr: 'Participes réguliers : ge…t',
       note: 'These participles are formed with ge- at the front and -t at the end.', noteFr: 'Ces participes se forment avec ge- devant et -t à la fin.',
       items: [
-        word('l25-gearbeitet', 'gearbeitet', null, 'worked (arbeiten)', 'travaillé (arbeiten)', ['ge', 'AR', 'bei', 'tet'], 'guh-AR-bye-tet', g('Ich habe gestern gearbeitet.', 'I worked yesterday.', 'J’ai travaillé hier.')),
-        word('l25-gelernt', 'gelernt', null, 'learned (lernen)', 'appris (lernen)', ['ge', 'LERNT'], 'guh-LAIRNT', g('Ich habe Deutsch gelernt.', 'I learned German.', 'J’ai appris l’allemand.')),
-        word('l25-gemacht', 'gemacht', null, 'done, made (machen)', 'fait (machen)', ['ge', 'MACHT'], 'guh-MAKHT', g('Ich habe Hausaufgaben gemacht.', 'I did homework.', 'J’ai fait mes devoirs.')),
-        word('l25-gehabt', 'gehabt', null, 'had (haben)', 'eu (haben)', ['ge', 'HABT'], 'guh-HAHPT', g('Ich habe keine Zeit gehabt.', 'I had no time.', 'Je n’ai pas eu le temps.')),
-        word('l25-gefragt', 'gefragt', null, 'asked (fragen)', 'demandé (fragen)', ['ge', 'FRAGT'], 'guh-FRAHKT', g('Ich habe den Lehrer gefragt.', 'I asked the teacher.', 'J’ai demandé à l’enseignant.')),
-        word('l25-geglaubt', 'geglaubt', null, 'believed (glauben)', 'cru (glauben)', ['ge', 'GLAUBT'], 'guh-GLOWPT', g('Ich habe das nicht geglaubt.', 'I did not believe that.', 'Je n’ai pas cru cela.')),
+        word('l25-gearbeitet', 'gearbeitet', null, 'worked (past participle)', 'travaillé (participe passé)', ['ge', 'AR', 'bei', 'tet'], 'guh-AR-bye-tet', g('Ich habe gestern gearbeitet.', 'I worked yesterday.', 'J’ai travaillé hier.'), 'arbeiten'),
+        word('l25-gelernt', 'gelernt', null, 'learned (past participle)', 'appris (participe passé)', ['ge', 'LERNT'], 'guh-LAIRNT', g('Ich habe Deutsch gelernt.', 'I learned German.', 'J’ai appris l’allemand.'), 'lernen'),
+        word('l25-gemacht', 'gemacht', null, 'done, made (past participle)', 'fait (participe passé)', ['ge', 'MACHT'], 'guh-MAKHT', g('Ich habe Hausaufgaben gemacht.', 'I did homework.', 'J’ai fait mes devoirs.'), 'machen'),
+        word('l25-gehabt', 'gehabt', null, 'had (past participle)', 'eu (participe passé)', ['ge', 'HABT'], 'guh-HAHPT', g('Ich habe keine Zeit gehabt.', 'I had no time.', 'Je n’ai pas eu le temps.'), 'haben'),
+        word('l25-gefragt', 'gefragt', null, 'asked (past participle)', 'demandé (participe passé)', ['ge', 'FRAGT'], 'guh-FRAHKT', g('Ich habe den Lehrer gefragt.', 'I asked the teacher.', 'J’ai demandé à l’enseignant.'), 'fragen'),
+        word('l25-geglaubt', 'geglaubt', null, 'believed (past participle)', 'cru (participe passé)', ['ge', 'GLAUBT'], 'guh-GLOWPT', g('Ich habe das nicht geglaubt.', 'I did not believe that.', 'Je n’ai pas cru cela.'), 'glauben'),
       ] },
 
     { kind: 'grammar', note: {
@@ -104,12 +104,12 @@ export const lektion25: Lesson = {
     { kind: 'wordgroup', title: 'Unregelmäßige Partizipien: ge…en', titleFr: 'Participes irréguliers : ge…en',
       note: 'Learn these by heart: the verb stem often changes.', noteFr: 'Apprends-les par cœur : le radical change souvent.',
       items: [
-        word('l25-geschlafen', 'geschlafen', null, 'slept (schlafen)', 'dormi (schlafen)', ['ge', 'SCHLA', 'fen'], 'guh-SHLAH-fen', g('Ich habe acht Stunden geschlafen.', 'I slept eight hours.', 'J’ai dormi huit heures.')),
-        word('l25-gegessen', 'gegessen', null, 'eaten (essen)', 'mangé (essen)', ['ge', 'GES', 'sen'], 'guh-GES-en', g('Ich habe Brot gegessen.', 'I ate bread.', 'J’ai mangé du pain.')),
-        word('l25-getrunken', 'getrunken', null, 'drunk (trinken)', 'bu (trinken)', ['ge', 'TRUN', 'ken'], 'guh-TROON-ken', g('Ich habe Tee getrunken.', 'I drank tea.', 'J’ai bu du thé.')),
-        word('l25-gelesen', 'gelesen', null, 'read (lesen)', 'lu (lesen)', ['ge', 'LE', 'sen'], 'guh-LAY-zen', g('Ich habe ein Buch gelesen.', 'I read a book.', 'J’ai lu un livre.')),
-        word('l25-gesehen', 'gesehen', null, 'seen (sehen)', 'vu (sehen)', ['ge', 'SE', 'hen'], 'guh-ZAY-en', g('Ich habe einen Film gesehen.', 'I watched a film.', 'J’ai vu un film.')),
-        word('l25-verstanden', 'verstanden', null, 'understood (verstehen)', 'compris (verstehen)', ['ver', 'STAN', 'den'], 'fair-SHTAHN-den', g('Ich habe alles verstanden.', 'I understood everything.', 'J’ai tout compris.')),
+        word('l25-geschlafen', 'geschlafen', null, 'slept (past participle)', 'dormi (participe passé)', ['ge', 'SCHLA', 'fen'], 'guh-SHLAH-fen', g('Ich habe acht Stunden geschlafen.', 'I slept eight hours.', 'J’ai dormi huit heures.'), 'schlafen'),
+        word('l25-gegessen', 'gegessen', null, 'eaten (past participle)', 'mangé (participe passé)', ['ge', 'GES', 'sen'], 'guh-GES-en', g('Ich habe Brot gegessen.', 'I ate bread.', 'J’ai mangé du pain.'), 'essen'),
+        word('l25-getrunken', 'getrunken', null, 'drunk (past participle)', 'bu (participe passé)', ['ge', 'TRUN', 'ken'], 'guh-TROON-ken', g('Ich habe Tee getrunken.', 'I drank tea.', 'J’ai bu du thé.'), 'trinken'),
+        word('l25-gelesen', 'gelesen', null, 'read (past participle)', 'lu (participe passé)', ['ge', 'LE', 'sen'], 'guh-LAY-zen', g('Ich habe ein Buch gelesen.', 'I read a book.', 'J’ai lu un livre.'), 'lesen'),
+        word('l25-gesehen', 'gesehen', null, 'seen (past participle)', 'vu (participe passé)', ['ge', 'SE', 'hen'], 'guh-ZAY-en', g('Ich habe einen Film gesehen.', 'I watched a film.', 'J’ai vu un film.'), 'sehen'),
+        word('l25-verstanden', 'verstanden', null, 'understood (past participle)', 'compris (participe passé)', ['ver', 'STAN', 'den'], 'fair-SHTAHN-den', g('Ich habe alles verstanden.', 'I understood everything.', 'J’ai tout compris.'), 'verstehen'),
       ] },
 
     { kind: 'grammar', note: {
@@ -166,9 +166,9 @@ export const lektion25: Lesson = {
 
     { kind: 'wordgroup', title: 'Partizipien mit sein', titleFr: 'Participes avec sein',
       items: [
-        word('l25-gefahren', 'gefahren', null, 'gone, driven (fahren)', 'allé, conduit (fahren)', ['ge', 'FA', 'ren'], 'guh-FAH-ren', g('Ich bin nach Hamburg gefahren.', 'I went to Hamburg.', 'Je suis allé à Hambourg.')),
-        word('l25-geblieben', 'geblieben', null, 'stayed (bleiben)', 'resté (bleiben)', ['ge', 'BLIE', 'ben'], 'guh-BLEE-ben', g('Ich bin zwei Tage geblieben.', 'I stayed two days.', 'Je suis resté deux jours.')),
-        word('l25-passiert', 'passiert', null, 'happened (passieren)', 'arrivé (passieren)', ['pas', 'SIERT'], 'pah-SEERT', g('Was ist passiert?', 'What happened?', 'Que s’est-il passé ?')),
+        word('l25-gefahren', 'gefahren', null, 'gone, driven (past participle)', 'allé, conduit (participe passé)', ['ge', 'FA', 'ren'], 'guh-FAH-ren', g('Ich bin nach Hamburg gefahren.', 'I went to Hamburg.', 'Je suis allé à Hambourg.'), 'fahren'),
+        word('l25-geblieben', 'geblieben', null, 'stayed (past participle)', 'resté (participe passé)', ['ge', 'BLIE', 'ben'], 'guh-BLEE-ben', g('Ich bin zwei Tage geblieben.', 'I stayed two days.', 'Je suis resté deux jours.'), 'bleiben'),
+        word('l25-passiert', 'passiert', null, 'happened (past participle)', 'arrivé (participe passé)', ['pas', 'SIERT'], 'pah-SEERT', g('Was ist passiert?', 'What happened?', 'Que s’est-il passé ?'), 'passieren'),
       ] },
 
     { kind: 'grammar', note: {

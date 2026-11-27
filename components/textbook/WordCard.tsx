@@ -7,6 +7,7 @@ import { useLocale } from '@/lib/locale-store';
 import { t } from '@/lib/ui-strings';
 import { pick } from '@/lib/i18n';
 import { GenderTag } from '@/components/ui/GenderTag';
+import { WordHint } from '@/components/ui/WordHint';
 
 export function WordCard({ item }: { item: VocabItem }) {
   const { state, toggleHardWord } = useProgress();
@@ -48,6 +49,7 @@ export function WordCard({ item }: { item: VocabItem }) {
           <span className="font-mono text-[13px] text-text">[{item.pronunciation}]</span>
         )}
         <p className="text-text-2 text-[15px] font-display font-semibold m-0">{pick(item.english, item.french, locale)}</p>
+        <WordHint hint={item.hint} className="self-start" />
         <div className="border-t border-border pt-2.5 mt-1">
           <p className="text-[13px] text-muted m-0 leading-relaxed">
             <span className="text-text">{item.example.de}</span> — {pick(item.example.en, item.example.fr, locale)}

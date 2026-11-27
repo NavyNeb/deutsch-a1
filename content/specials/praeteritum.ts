@@ -80,10 +80,10 @@ export const praeteritum = defineSpecial({
       ],
     ),
     wordgroup(['War, hatte and the modals', 'War, hatte et les modaux'], [
-      vocab('sp-praeteritum-war', 'war', 'was (sein)', 'était (sein)', null, 'WAR', 'VAHR', ['Ich war gestern krank.', 'I was ill yesterday.', 'J’étais malade hier.']),
-      vocab('sp-praeteritum-hatte', 'hatte', 'had (haben)', 'avait (haben)', null, 'HAT-te', 'HAT-eh', ['Wir hatten ein tolles Wochenende.', 'We had a great weekend.', 'Nous avons passé un super week-end.']),
-      vocab('sp-praeteritum-musste', 'musste', 'had to (müssen)', 'devait (müssen)', null, 'MUS-te', 'MOOS-teh', ['Sie musste früh aufstehen.', 'She had to get up early.', 'Elle devait se lever tôt.']),
-      vocab('sp-praeteritum-konnte', 'konnte', 'could (können)', 'pouvait (können)', null, 'KON-te', 'KON-teh', ['Er konnte nicht kommen.', 'He could not come.', 'Il n’a pas pu venir.']),
+      vocab('sp-praeteritum-war', 'war', 'was (simple past)', 'était (prétérit)', null, 'WAR', 'VAHR', ['Ich war gestern krank.', 'I was ill yesterday.', 'J’étais malade hier.'], 'sein'),
+      vocab('sp-praeteritum-hatte', 'hatte', 'had (simple past)', 'avait (prétérit)', null, 'HAT-te', 'HAT-eh', ['Wir hatten ein tolles Wochenende.', 'We had a great weekend.', 'Nous avons passé un super week-end.'], 'haben'),
+      vocab('sp-praeteritum-musste', 'musste', 'had to (simple past)', 'devait (prétérit)', null, 'MUS-te', 'MOOS-teh', ['Sie musste früh aufstehen.', 'She had to get up early.', 'Elle devait se lever tôt.'], 'müssen'),
+      vocab('sp-praeteritum-konnte', 'konnte', 'could (simple past)', 'pouvait (prétérit)', null, 'KON-te', 'KON-teh', ['Er konnte nicht kommen.', 'He could not come.', 'Il n’a pas pu venir.'], 'können'),
     ]),
     mc(
       'sp-pr-e1',
@@ -150,8 +150,8 @@ export const praeteritum = defineSpecial({
       ],
     ),
     wordgroup(['Regular verbs', 'Verbes réguliers'], [
-      vocab('sp-praeteritum-wohnte', 'wohnte', 'lived (wohnen)', 'habitait (wohnen)', null, 'WOHN-te', 'VOHN-teh', ['Er wohnte lange in München.', 'He lived in Munich for a long time.', 'Il a longtemps habité à Munich.']),
-      vocab('sp-praeteritum-arbeitete', 'arbeitete', 'worked (arbeiten)', 'travaillait (arbeiten)', null, 'AR-bei-te-te', 'AR-by-teh-teh', ['Sie arbeitete in einem Hotel.', 'She worked in a hotel.', 'Elle travaillait dans un hôtel.']),
+      vocab('sp-praeteritum-wohnte', 'wohnte', 'lived (simple past)', 'habitait (prétérit)', null, 'WOHN-te', 'VOHN-teh', ['Er wohnte lange in München.', 'He lived in Munich for a long time.', 'Il a longtemps habité à Munich.'], 'wohnen'),
+      vocab('sp-praeteritum-arbeitete', 'arbeitete', 'worked (simple past)', 'travaillait (prétérit)', null, 'AR-bei-te-te', 'AR-by-teh-teh', ['Sie arbeitete in einem Hotel.', 'She worked in a hotel.', 'Elle travaillait dans un hôtel.'], 'arbeiten'),
     ]),
     fb(
       'sp-pr-e6',
@@ -212,10 +212,10 @@ export const praeteritum = defineSpecial({
       ],
     ),
     wordgroup(['Irregular verbs', 'Verbes irréguliers'], [
-      vocab('sp-praeteritum-ging', 'ging', 'went (gehen)', 'allait (gehen)', null, 'GING', 'GING', ['Er ging früh ins Bett.', 'He went to bed early.', 'Il alla se coucher tôt.']),
-      vocab('sp-praeteritum-kam', 'kam', 'came (kommen)', 'venait (kommen)', null, 'KAM', 'KAHM', ['Sie kam spät nach Hause.', 'She came home late.', 'Elle rentra tard à la maison.']),
-      vocab('sp-praeteritum-sah', 'sah', 'saw (sehen)', 'voyait (sehen)', null, 'SAH', 'ZAH', ['Ich sah ihn im Park.', 'I saw him in the park.', 'Je l’ai vu dans le parc.']),
-      vocab('sp-praeteritum-brachte', 'brachte', 'brought (bringen)', 'apportait (bringen)', null, 'BRACH-te', 'BRAKH-teh', ['Er brachte uns Kaffee.', 'He brought us coffee.', 'Il nous apporta du café.']),
+      vocab('sp-praeteritum-ging', 'ging', 'went (simple past)', 'allait (prétérit)', null, 'GING', 'GING', ['Er ging früh ins Bett.', 'He went to bed early.', 'Il alla se coucher tôt.'], 'gehen'),
+      vocab('sp-praeteritum-kam', 'kam', 'came (simple past)', 'venait (prétérit)', null, 'KAM', 'KAHM', ['Sie kam spät nach Hause.', 'She came home late.', 'Elle rentra tard à la maison.'], 'kommen'),
+      vocab('sp-praeteritum-sah', 'sah', 'saw (simple past)', 'voyait (prétérit)', null, 'SAH', 'ZAH', ['Ich sah ihn im Park.', 'I saw him in the park.', 'Je l’ai vu dans le parc.'], 'sehen'),
+      vocab('sp-praeteritum-brachte', 'brachte', 'brought (simple past)', 'apportait (prétérit)', null, 'BRACH-te', 'BRAKH-teh', ['Er brachte uns Kaffee.', 'He brought us coffee.', 'Il nous apporta du café.'], 'bringen'),
     ]),
     mc(
       'sp-pr-e10',

@@ -13,6 +13,7 @@ import { pick } from '@/lib/i18n';
 import { SpeakButton } from '@/components/ui/SpeakButton';
 import { SyllableStress } from '@/components/ui/SyllableStress';
 import { AssistButtons } from '@/components/assist/AssistButtons';
+import { WordHint } from '@/components/ui/WordHint';
 
 const tool = 'grid place-items-center w-12 h-12 rounded-full border border-border-strong bg-transparent text-text cursor-pointer transition hover:bg-surface-2 active:scale-95';
 
@@ -80,9 +81,10 @@ export function VocabStep({
           >
             <Play size={26} fill="currentColor" aria-hidden="true" />
           </button>
-          {showTranslation && (
+          {(showTranslation || item.hint) && (
             <div className="text-left">
-              <div className="text-[28px] font-medium leading-tight">{pick(item.english, item.french, locale)}</div>
+              {showTranslation && <div className="text-[28px] font-medium leading-tight">{pick(item.english, item.french, locale)}</div>}
+              <WordHint hint={item.hint} className="mt-1.5" />
             </div>
           )}
         </div>

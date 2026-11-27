@@ -8,6 +8,7 @@ export const VocabItemSchema = z.object({
   german: z.string(),
   english: z.string(),
   french: z.string().optional(),           // French meaning, parallel to `english`
+  hint: z.string().optional(),             // German form shown beside the meaning when teaching, e.g. "pl. Schränke"; never in a quiz
   gender: GenderSchema,
   syllables: z.array(z.string()).min(1),   // stressed syllable is UPPERCASE
   pronunciation: z.string().optional(),    // English-reader respelling, e.g. "GOO-ten tahk"

@@ -17,7 +17,7 @@ export const line = (who: string, de: string, en: string, fr: string) => ({ who,
  */
 export function word(
   id: string, german: string, gender: Gender, english: string, french: string,
-  syllables: string[], pronunciation: string | null, example: Gloss,
+  syllables: string[], pronunciation: string | null, example: Gloss, hint?: string,
 ): VocabItem {
-  return { id, german, english, french, gender, syllables, ...(pronunciation ? { pronunciation } : {}), example };
+  return { id, german, english, french, gender, syllables, ...(pronunciation ? { pronunciation } : {}), example, ...(hint ? { hint } : {}) };
 }

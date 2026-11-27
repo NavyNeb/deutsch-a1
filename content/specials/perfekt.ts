@@ -139,9 +139,9 @@ export const perfekt = defineSpecial({
       ],
     ),
     wordgroup(['Forming the participle', 'Former le participe'], [
-      vocab('sp-perfekt-gesehen', 'gesehen', 'seen (participle of sehen)', 'vu (participe de sehen)', null, 'ge-SE-hen', 'geh-ZAY-en', ['Hast du den Film schon gesehen?', 'Have you seen the film yet?', 'As-tu déjà vu le film ?']),
-      vocab('sp-perfekt-gegessen', 'gegessen', 'eaten (participle of essen)', 'mangé (participe de essen)', null, 'ge-GES-sen', 'geh-GES-en', ['Wir haben im Restaurant gegessen.', 'We ate at the restaurant.', 'Nous avons mangé au restaurant.']),
-      vocab('sp-perfekt-gearbeitet', 'gearbeitet', 'worked (participle of arbeiten)', 'travaillé (participe de arbeiten)', null, 'ge-AR-bei-tet', 'geh-AR-by-tet', ['Er hat heute lange gearbeitet.', 'He worked late today.', 'Il a travaillé tard aujourd’hui.']),
+      vocab('sp-perfekt-gesehen', 'gesehen', 'seen (past participle)', 'vu (participe passé)', null, 'ge-SE-hen', 'geh-ZAY-en', ['Hast du den Film schon gesehen?', 'Have you seen the film yet?', 'As-tu déjà vu le film ?'], 'sehen'),
+      vocab('sp-perfekt-gegessen', 'gegessen', 'eaten (past participle)', 'mangé (participe passé)', null, 'ge-GES-sen', 'geh-GES-en', ['Wir haben im Restaurant gegessen.', 'We ate at the restaurant.', 'Nous avons mangé au restaurant.'], 'essen'),
+      vocab('sp-perfekt-gearbeitet', 'gearbeitet', 'worked (past participle)', 'travaillé (participe passé)', null, 'ge-AR-bei-tet', 'geh-AR-by-tet', ['Er hat heute lange gearbeitet.', 'He worked late today.', 'Il a travaillé tard aujourd’hui.'], 'arbeiten'),
     ]),
     mc(
       'sp-pf-e5',
@@ -218,8 +218,8 @@ export const perfekt = defineSpecial({
       ],
     ),
     wordgroup(['Haben or sein?', 'Haben ou sein ?'], [
-      vocab('sp-perfekt-geblieben', 'geblieben', 'stayed (participle of bleiben)', 'resté (participe de bleiben)', null, 'ge-BLIE-ben', 'geh-BLEE-ben', ['Wir sind zu Hause geblieben.', 'We stayed at home.', 'Nous sommes restés à la maison.']),
-      vocab('sp-perfekt-gewesen', 'gewesen', 'been (participle of sein)', 'été (participe de sein)', null, 'ge-WE-sen', 'geh-VAY-zen', ['Ich bin schon in Berlin gewesen.', 'I have already been to Berlin.', 'Je suis déjà allé à Berlin.']),
+      vocab('sp-perfekt-geblieben', 'geblieben', 'stayed (past participle)', 'resté (participe passé)', null, 'ge-BLIE-ben', 'geh-BLEE-ben', ['Wir sind zu Hause geblieben.', 'We stayed at home.', 'Nous sommes restés à la maison.'], 'bleiben'),
+      vocab('sp-perfekt-gewesen', 'gewesen', 'been (past participle)', 'été (participe passé)', null, 'ge-WE-sen', 'geh-VAY-zen', ['Ich bin schon in Berlin gewesen.', 'I have already been to Berlin.', 'Je suis déjà allé à Berlin.'], 'sein'),
     ]),
     mc(
       'sp-pf-e11',
@@ -272,9 +272,9 @@ export const perfekt = defineSpecial({
       ],
     ),
     wordgroup(['Special participles', 'Participes particuliers'], [
-      vocab('sp-perfekt-eingekauft', 'eingekauft', 'shopped (participle of einkaufen)', 'fait les courses (participe de einkaufen)', null, 'EIN-ge-kauft', 'INE-geh-kowft', ['Wir haben gestern eingekauft.', 'We did the shopping yesterday.', 'Nous avons fait les courses hier.']),
-      vocab('sp-perfekt-besucht', 'besucht', 'visited (participle of besuchen)', 'visité (participe de besuchen)', null, 'be-SUCHT', 'beh-ZOOKHT', ['Ich habe meine Oma besucht.', 'I visited my grandmother.', 'J’ai rendu visite à ma grand-mère.']),
-      vocab('sp-perfekt-studiert', 'studiert', 'studied (participle of studieren)', 'étudié (participe de studieren)', null, 'stu-DIERT', 'shtoo-DEERT', ['Sie hat Medizin studiert.', 'She studied medicine.', 'Elle a étudié la médecine.']),
+      vocab('sp-perfekt-eingekauft', 'eingekauft', 'shopped (past participle)', 'fait les courses (participe passé)', null, 'EIN-ge-kauft', 'INE-geh-kowft', ['Wir haben gestern eingekauft.', 'We did the shopping yesterday.', 'Nous avons fait les courses hier.'], 'einkaufen'),
+      vocab('sp-perfekt-besucht', 'besucht', 'visited (past participle)', 'visité (participe passé)', null, 'be-SUCHT', 'beh-ZOOKHT', ['Ich habe meine Oma besucht.', 'I visited my grandmother.', 'J’ai rendu visite à ma grand-mère.'], 'besuchen'),
+      vocab('sp-perfekt-studiert', 'studiert', 'studied (past participle)', 'étudié (participe passé)', null, 'stu-DIERT', 'shtoo-DEERT', ['Sie hat Medizin studiert.', 'She studied medicine.', 'Elle a étudié la médecine.'], 'studieren'),
     ]),
     fb(
       'sp-pf-e16',
