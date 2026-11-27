@@ -1,6 +1,6 @@
 import type { Lesson, Level, VocabItem } from '@/content/types';
 import { fnv1a } from './audio-names.mjs';
-import { lessonCompletion, type ProgressState } from './progress';
+import { addDaysKey, lessonCompletion, type ProgressState } from './progress';
 
 type Tri = { de: string; en: string; fr: string };
 
@@ -70,6 +70,16 @@ export function wordOfDay(vocab: VocabItem[], dayKey: string): VocabItem | null 
   const pool = vocab.filter((v) => v.gender);
   if (!pool.length) return null;
   return pool[parseInt(fnv1a(dayKey), 16) % pool.length];
+}
+
+export const WORD_HISTORY_DAYS = 7;
+
+/** The words of the day before `today` (a YYYY-MM-DD key), newest first, at most a week back. */
+export function wordHistory(vocab: VocabItem[], today: string, days = WORD_HISTORY_DAYS): { day: string; word: VocabItem }[] {
+  return Array.from({ length: Math.min(days, WORD_HISTORY_DAYS) }, (_, i) => addDaysKey(today, -(i + 1))).flatMap((day) => {
+    const word = wordOfDay(vocab, day);
+    return word ? [{ day, word }] : [];
+  });
 }
 
 /** The "Ich kann …" line for a lesson: authored `canDo`, else its first grammar point, else nothing. */

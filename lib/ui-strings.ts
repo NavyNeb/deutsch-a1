@@ -229,6 +229,8 @@ export const UI = {
   practiceMissed: { en: 'Practise missed words', fr: 'Retravailler les mots ratés' },
   practiceRound: { en: 'Practice round', fr: 'Série d’entraînement' },
   openWordPage: { en: 'Word page', fr: 'Fiche du mot' },
+  wordHistoryShow: { en: 'Words of the last 7 days', fr: 'Les mots des 7 derniers jours' },
+  wordHistoryHide: { en: 'Hide earlier words', fr: 'Masquer les mots précédents' },
   chooseLevel: { en: 'Choose your level', fr: 'Choisis ton niveau' },
   levelNameA1: { en: 'Beginner', fr: 'Débutant' },
   levelNameA2: { en: 'Elementary', fr: 'Élémentaire' },

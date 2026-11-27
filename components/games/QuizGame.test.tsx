@@ -79,3 +79,22 @@ describe('round review dictionary link', () => {
     expect(screen.queryByText(/Satz/)).toBeNull(); // bank words have no example box
   });
 });
+
+describe('round review examples', () => {
+  const withExample = (id: string, german: string, english: string, de: string): VocabItem => ({
+    id, german, english, gender: null, syllables: [german], example: { de, en: `EN ${id}`, fr: `FR ${id}` },
+  });
+
+  it('shows a sentence under every word, missed or answered correctly', () => {
+    const a = withExample('a', 'laufen', 'to run', 'Ich laufe jeden Tag.');
+    const b = withExample('b', 'lachen', 'to laugh', 'Die Kinder lachen laut.');
+    const others = [item('c', 'x', 'x'), item('d', 'y', 'y')];
+    const wrong: Answer = { question: { prompt: a, choices: [a, b, ...others], answer: 0 }, picked: 1, correct: false };
+    const right: Answer = { question: { prompt: b, choices: [b, a, ...others], answer: 0 }, picked: 0, correct: true };
+    render(<RoundReview summary={summarizeRound([wrong, right])} />);
+    expect(screen.getByText('Ich laufe jeden Tag.')).toBeInTheDocument(); // failed word
+    expect(screen.getByText('Die Kinder lachen laut.')).toBeInTheDocument(); // passed word
+    expect(screen.getByText('EN a')).toBeInTheDocument();
+    expect(screen.getByText('EN b')).toBeInTheDocument();
+  });
+});

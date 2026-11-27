@@ -26,6 +26,18 @@ function Speak({ item, label }: { item: VocabItem; label: string }) {
   );
 }
 
+// The sentence that shows the word in use, with its translation.
+function Example({ item, className }: { item: VocabItem; className: string }) {
+  const { locale } = useLocale();
+  if (!item.example.de) return null;
+  return (
+    <div className={className}>
+      <p lang="de" className="m-0 text-[15px] text-text font-medium">{item.example.de}</p>
+      <p className="m-0 mt-0.5 text-[13.5px] text-muted">{pick(item.example.en, item.example.fr, locale)}</p>
+    </div>
+  );
+}
+
 function MissedCard({ m }: { m: MissedWord }) {
   const { locale } = useLocale();
   const { item } = m;
@@ -59,12 +71,7 @@ function MissedCard({ m }: { m: MissedWord }) {
         </p>
       )}
 
-      {item.example.de && (
-        <div className="mt-3 rounded-xl bg-surface-2 px-3.5 py-2.5">
-          <p className="m-0 text-[15px] text-text font-medium">{item.example.de}</p>
-          <p className="m-0 mt-0.5 text-[13.5px] text-muted">{pick(item.example.en, item.example.fr, locale)}</p>
-        </div>
-      )}
+      <Example item={item} className="mt-3 rounded-xl bg-surface-2 px-3.5 py-2.5" />
 
       <Link
         href={dictSearchHref(headword(item))}
@@ -116,7 +123,8 @@ export function RoundReview({ summary }: { summary: RoundSummary }) {
           </summary>
           <ul className="list-none m-0 px-4 pb-3 grid">
             {summary.right.map((v) => (
-              <li key={v.id} className="flex items-center gap-3 py-2 border-t border-border">
+              <li key={v.id} className="py-2.5 border-t border-border">
+                <div className="flex items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <span className="font-display font-bold text-[16px] text-text">{v.german}</span>
                   <span className="text-muted text-[14px]"> — {meaning(v, locale)}</span>
@@ -126,6 +134,8 @@ export function RoundReview({ summary }: { summary: RoundSummary }) {
                   <Search size={17} strokeWidth={2.4} />
                 </Link>
                 <Speak item={v} label={`${t('replayAudio', locale)}: ${v.german}`} />
+                </div>
+                <Example item={v} className="mt-1.5 rounded-xl bg-surface-2 px-3.5 py-2" />
               </li>
             ))}
           </ul>
