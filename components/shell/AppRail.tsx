@@ -87,7 +87,7 @@ export function AppRail() {
           <span className="block text-[14px] font-semibold truncate">
             {user?.email?.split('@')[0] ?? (supabaseConfigured ? t('login', locale) : 'Deutsch')}
           </span>
-          <span className="block text-[12px] text-muted">A1 · {t('navMe', locale)}</span>
+          <span className="block text-[12px] text-muted">{t('navMe', locale)}</span>
         </span>
       </Link>
     </aside>

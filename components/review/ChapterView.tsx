@@ -11,6 +11,7 @@ import { MiniMarkdown } from '@/components/ui/miniMarkdown';
 import { LanguageToggle } from '@/components/ui/LanguageToggle';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { WordHint } from '@/components/ui/WordHint';
+import { LevelBadge } from '@/components/ui/LevelBadge';
 
 // Read-only, scrolling review of a lesson's content — no step gating, no progress tracking.
 export function ChapterView({ lesson }: { lesson: Lesson }) {
@@ -31,7 +32,10 @@ export function ChapterView({ lesson }: { lesson: Lesson }) {
     <div className="max-w-[720px] mx-auto p-6">
       <header className="mb-8 flex justify-between items-start gap-4">
         <div>
-          <p className="label mb-1">Lektion {lesson.number}</p>
+          <div className="flex items-center gap-2 mb-2">
+            <LevelBadge lesson={lesson} />
+            <span className="label">Lektion {lesson.number}</span>
+          </div>
           <h1 className="text-[40px] font-extrabold m-0 mb-2">
             {`${lesson.title.de} (${titleTranslation})`}
           </h1>

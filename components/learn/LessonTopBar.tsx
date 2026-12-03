@@ -6,6 +6,7 @@ import { t } from '@/lib/ui-strings';
 import { pick } from '@/lib/i18n';
 import { useShowTranslation } from '@/lib/lesson-prefs';
 import { SpeedToggle } from '@/components/ui/SpeedToggle';
+import { LevelBadge } from '@/components/ui/LevelBadge';
 import type { LessonSegment } from './segments';
 
 const circle = 'grid place-items-center w-11 h-11 rounded-full border border-border-strong bg-transparent text-text cursor-pointer transition hover:bg-surface-2';
@@ -22,7 +23,10 @@ export function LessonTopBar({ lesson, segments, onClose, onOpenContents, onOpen
       <div className="flex items-center gap-4 sm:min-w-[230px]">
         <button type="button" onClick={onClose} aria-label={t('closeLesson', locale)} className={circle}><X size={20} strokeWidth={1.8} aria-hidden="true" /></button>
         <div className="min-w-0">
-          <div className="eyebrow mb-1.5">Lektion {lesson.number}</div>
+          <div className="flex items-center gap-2 mb-1.5">
+            <LevelBadge lesson={lesson} />
+            <span className="eyebrow whitespace-nowrap">Lektion {lesson.number}</span>
+          </div>
           <div className="font-display font-semibold text-[18px] truncate">{lesson.title.de}</div>
         </div>
       </div>

@@ -11,6 +11,7 @@ import { t } from '@/lib/ui-strings';
 import { stepId } from './stepId';
 import { LessonStepNav } from './LessonStepNav';
 import { LessonTopBar } from './LessonTopBar';
+import { useGoBack } from '@/components/shell/BackButton';
 import { segmentsFor } from './segments';
 import { Button } from '@/components/ui/Button';
 import { LessonResults } from './LessonResults';
@@ -35,6 +36,7 @@ const isInteractive = (el: EventTarget | null) => el instanceof HTMLElement && e
 
 export function StepPlayer({ lesson, exitHref = '/', reviewHref }: { lesson: Lesson; exitHref?: string; reviewHref?: string }) {
   const router = useRouter();
+  const close = useGoBack(exitHref);
   const { state, markStepDone, answerExercise, completeLesson } = useProgress();
   const { locale } = useLocale();
   const [i, setI] = useState(0);
@@ -141,7 +143,7 @@ export function StepPlayer({ lesson, exitHref = '/', reviewHref }: { lesson: Les
 
   return (
     <div className="min-h-[100dvh] bg-bg flex flex-col">
-      <LessonTopBar lesson={lesson} segments={segmentsFor(lesson, i)} onClose={() => router.push(exitHref)} onOpenContents={openDrawer} onOpenHelp={() => setHelpOpen(true)} />
+      <LessonTopBar lesson={lesson} segments={segmentsFor(lesson, i)} onClose={close} onOpenContents={openDrawer} onOpenHelp={() => setHelpOpen(true)} />
 
       {helpOpen && <LessonHelp kind={step.kind} onClose={() => setHelpOpen(false)} />}
 
